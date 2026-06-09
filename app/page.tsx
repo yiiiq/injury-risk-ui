@@ -19,6 +19,7 @@ import {
   AssessmentResult,
   BodyRegion,
   ImpactType,
+  ModelVersion,
   requestAssessment,
   RiskLevel,
   Sport
@@ -43,6 +44,27 @@ const bodyRegions: Array<{ value: BodyRegion; label: string }> = [
   { value: "head_face", label: "Head / face" },
   { value: "upper_body", label: "Upper body" },
   { value: "lower_body", label: "Lower body" }
+];
+
+const modelOptions: Array<{ value: ModelVersion; label: string; detail: string; badge: string }> = [
+  {
+    value: "resnet50_mild_blur_4f",
+    label: "Default: neural network ResNet50 mild blur",
+    detail: "Frozen ResNet50 feature extractor with trained temporal head, 4 frames",
+    badge: "Default Neural Network"
+  },
+  {
+    value: "classical_hog_motion_svm_16f",
+    label: "Classical model: linear SVM",
+    detail: "HOG + motion features, linear SVM classifier, 16 frames",
+    badge: "Classical"
+  },
+  {
+    value: "baseline_moderate",
+    label: "Baseline: always moderate",
+    detail: "No visual inference; blindly returns moderate risk with 0 ms model latency",
+    badge: "Baseline"
+  }
 ];
 
 const riskCopy: Record<RiskLevel, { label: string; className: string; summary: string }> = {
@@ -79,6 +101,7 @@ export default function Home() {
   const [sport, setSport] = useState<Sport>("hockey");
   const [impactType, setImpactType] = useState<ImpactType>("collision");
   const [bodyRegion, setBodyRegion] = useState<BodyRegion>("head_face");
+  const [modelVersion, setModelVersion] = useState<ModelVersion>("resnet50_mild_blur_4f");
   const [result, setResult] = useState<AssessmentResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isAssessing, setIsAssessing] = useState(false);
@@ -124,7 +147,8 @@ export default function Home() {
         video,
         sport,
         impactType,
-        bodyRegion
+        bodyRegion,
+        modelVersion
       });
       setResult(assessment);
     } catch (caught) {
@@ -183,7 +207,7 @@ export default function Home() {
               <label htmlFor="video-upload" className="dropTarget">
                 <UploadCloud size={34} />
                 <span>Drop or select a sports impact clip</span>
-                <small>.mp4 or .mov</small>
+                <small>.mp4 or .mov, up to 250 MB</small>
               </label>
             )}
             {video ? (
@@ -237,6 +261,34 @@ export default function Home() {
               </div>
             </label>
           </div>
+
+          <fieldset className="modelSelector">
+            <legend>Model selection</legend>
+            <div className="modelOptionGrid">
+              {modelOptions.map((option) => (
+                <label className={modelVersion === option.value ? "modelOption selected" : "modelOption"} key={option.value}>
+                  <input
+                    type="radio"
+                    name="model-version"
+                    value={option.value}
+                    checked={modelVersion === option.value}
+                    onChange={() => {
+                      setModelVersion(option.value);
+                      setResult(null);
+                      setError(null);
+                    }}
+                  />
+                  <span className="modelOptionText">
+                    <span className="modelOptionTopline">
+                      <strong>{option.label}</strong>
+                      <em>{option.badge}</em>
+                    </span>
+                    <small>{option.detail}</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
 
           <button className="primaryButton" disabled={!canAssess} type="submit">
             {isAssessing ? <Loader2 className="spin" size={18} /> : <ClipboardList size={18} />}
@@ -314,7 +366,7 @@ export default function Home() {
             <div>
               <CheckCircle2 size={18} />
               <span>Model</span>
-              <strong>{result?.model_version ?? "Classical CV"}</strong>
+              <strong>{result?.model_version ?? modelOptions.find((option) => option.value === modelVersion)?.label}</strong>
             </div>
           </div>
         </aside>
