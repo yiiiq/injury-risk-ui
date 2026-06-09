@@ -28,6 +28,10 @@ export type AssessmentResult = {
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export async function requestAssessment(input: AssessmentInput): Promise<AssessmentResult> {
+  if (input.modelVersion === "baseline_moderate") {
+    return { risk_level: "moderate", model_version: "baseline_moderate", latency_ms: 0 };
+  }
+
   if (!API_URL) {
     throw new Error("Set NEXT_PUBLIC_API_URL to your FastAPI backend URL.");
   }
