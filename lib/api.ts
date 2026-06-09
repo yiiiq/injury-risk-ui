@@ -2,6 +2,10 @@ export type Sport = "hockey" | "basketball" | "soccer" | "football" | "rugby";
 export type ImpactType = "collision" | "object_hit" | "fall" | "twist";
 export type BodyRegion = "head_face" | "upper_body" | "lower_body";
 export type RiskLevel = "low" | "moderate" | "high";
+export type ModelVersion =
+  | "resnet50_mild_blur_4f"
+  | "classical_hog_motion_svm_16f"
+  | "baseline_moderate";
 
 export type AssessmentInput = {
   sourceType: "upload" | "youtube";
@@ -10,6 +14,7 @@ export type AssessmentInput = {
   sport: Sport;
   impactType: ImpactType;
   bodyRegion: BodyRegion;
+  modelVersion: ModelVersion;
 };
 
 export type AssessmentResult = {
@@ -31,6 +36,7 @@ export async function requestAssessment(input: AssessmentInput): Promise<Assessm
   form.append("sport", input.sport);
   form.append("impact_type", input.impactType);
   form.append("body_region", input.bodyRegion);
+  form.append("model_version", input.modelVersion);
 
   if (input.sourceType === "upload") {
     if (!input.video) {

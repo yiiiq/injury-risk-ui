@@ -320,6 +320,90 @@ h2 {
   margin-bottom: 20px;
 }
 
+.modelSelector {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(15, 124, 114, 0.08), rgba(182, 109, 5, 0.07));
+  border: 1px solid rgba(15, 124, 114, 0.24);
+  border-radius: 16px;
+}
+
+.modelSelector legend {
+  padding: 0 6px;
+  color: var(--teal-dark);
+  font-size: 0.82rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.modelOptionGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.modelOption {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+.modelOption.selected {
+  background: #fff;
+  border-color: rgba(15, 124, 114, 0.62);
+  box-shadow: 0 0 0 4px rgba(15, 124, 114, 0.09);
+}
+
+.modelOption input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--teal);
+  flex: 0 0 auto;
+}
+
+.modelOptionText {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.modelOptionTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.modelOptionTopline strong {
+  font-size: 0.94rem;
+  line-height: 1.25;
+}
+
+.modelOptionTopline em {
+  padding: 4px 7px;
+  color: var(--teal-dark);
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.modelOptionText small {
+  color: var(--muted);
+  line-height: 1.35;
+  font-weight: 700;
+}
+
 .selectField {
   display: grid;
   gap: 8px;
@@ -616,6 +700,11 @@ h2 {
 
   .fieldGrid {
     grid-template-columns: 1fr;
+  }
+
+  .modelOptionTopline {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .riskResult {
